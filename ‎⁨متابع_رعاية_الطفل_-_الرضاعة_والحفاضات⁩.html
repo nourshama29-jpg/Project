@@ -1,0 +1,2051 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="color-scheme" content="light">
+    <title>رفيق الأم - متابعة الرضاعة والحفاضات</title>
+    <style>
+        /* تثبيت الألوان الفاتحة ومنع الوضع الليلي التلقائي للمتصفح */
+        :root {
+            color-scheme: light only;
+            --bg-cream: #FFFBF7;
+            --bg-card: #FFFFFF;
+            --text-main: #1E293B;
+            --text-muted: #64748B;
+            --rose-main: #E11D48;
+            --rose-dark: #BE123C;
+            --rose-light: #FFE4E6;
+            --rose-soft: #FFF1F2;
+            --sky-main: #0284C7;
+            --sky-dark: #0369A1;
+            --sky-light: #E0F2FE;
+            --sky-soft: #F0F9FF;
+            --amber-main: #D97706;
+            --amber-light: #FEF3C7;
+            --green-main: #059669;
+            --green-light: #D1FAE5;
+            --border-color: #E2E8F0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            background-color: #FFFBF7 !important;
+            color: #1E293B !important;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+            line-height: 1.5;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* الهيدر العلوي */
+        .app-header {
+            background-color: #FFFFFF;
+            border-bottom: 1px solid #F1F5F9;
+            padding: 14px 16px;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+        }
+
+        .header-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #FFE4E6, #E0F2FE);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .brand-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: #1E293B;
+        }
+
+        .brand-sub {
+            font-size: 12px;
+            color: #64748B;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .icon-btn {
+            background-color: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            color: #1E293B;
+            padding: 8px 12px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .icon-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* الحاوية الرئيسية */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        /* ملخص اليوم السريع */
+        .today-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .mini-stat {
+            background-color: #FFFFFF;
+            border: 1px solid #F1F5F9;
+            border-radius: 16px;
+            padding: 12px 10px;
+            text-align: center;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+        }
+
+        .mini-stat-label {
+            font-size: 11px;
+            color: #64748B;
+            font-weight: 600;
+        }
+
+        .mini-stat-val {
+            font-size: 18px;
+            font-weight: 800;
+            margin-top: 2px;
+        }
+
+        /* شبكة البطاقات الأساسية */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+        }
+
+        @media (min-width: 768px) {
+            .cards-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .card {
+            background-color: #FFFFFF;
+            border-radius: 24px;
+            padding: 20px;
+            border: 1px solid #F1F5F9;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card.alarm-rose {
+            border: 2px solid #E11D48;
+            box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.15);
+        }
+
+        .card.alarm-sky {
+            border: 2px solid #0284C7;
+            box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.15);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .card-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-badge-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .bg-rose-soft { background-color: #FFE4E6; color: #E11D48; }
+        .bg-sky-soft { background-color: #E0F2FE; color: #0284C7; }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: #1E293B;
+        }
+
+        .card-interval {
+            font-size: 12px;
+            color: #64748B;
+            font-weight: 600;
+        }
+
+        /* صندوق معلومات آخر تسجيل */
+        .last-info-box {
+            border-radius: 16px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            font-size: 13px;
+        }
+
+        .last-info-rose {
+            background-color: #FFF1F2;
+            border: 1px solid #FFE4E6;
+        }
+
+        .last-info-sky {
+            background-color: #F0F9FF;
+            border: 1px solid #E0F2FE;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+        }
+
+        .info-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-label {
+            color: #64748B;
+            font-size: 12px;
+        }
+
+        .info-val {
+            font-weight: 700;
+            color: #1E293B;
+            font-size: 13px;
+        }
+
+        /* العداد التنازلي الكبير */
+        .countdown-box {
+            text-align: center;
+            padding: 12px 8px;
+            margin-bottom: 14px;
+        }
+
+        .countdown-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #64748B;
+            margin-bottom: 4px;
+        }
+
+        .countdown-digits {
+            font-size: 40px;
+            font-weight: 900;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 1px;
+            direction: ltr;
+            line-height: 1.1;
+        }
+
+        .text-rose { color: #E11D48; }
+        .text-sky { color: #0284C7; }
+        .text-amber { color: #D97706; }
+        .text-green { color: #059669; }
+        .text-danger { color: #DC2626 !important; }
+
+        .countdown-target {
+            font-size: 12px;
+            color: #64748B;
+            margin-top: 6px;
+        }
+
+        /* أزرار اختيار النوع (يمين / يسار / صناعي) */
+        .choice-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .choice-btn {
+            padding: 10px 6px;
+            border-radius: 12px;
+            border: 1.5px solid #E2E8F0;
+            background-color: #F8FAFC;
+            color: #1E293B;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.15s ease;
+        }
+
+        .choice-btn.active-rose {
+            background-color: #E11D48;
+            border-color: #E11D48;
+            color: #FFFFFF;
+        }
+
+        .choice-btn.active-sky {
+            background-color: #0284C7;
+            border-color: #0284C7;
+            color: #FFFFFF;
+        }
+
+        /* الأزرار الرئيسية */
+        .btn-primary {
+            width: 100%;
+            padding: 15px 16px;
+            border-radius: 16px;
+            border: none;
+            color: #FFFFFF;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-rose {
+            background: linear-gradient(135deg, #F43F5E, #E11D48);
+        }
+
+        .btn-sky {
+            background: linear-gradient(135deg, #0EA5E9, #0284C7);
+        }
+
+        .btn-green {
+            background: linear-gradient(135deg, #10B981, #059669);
+        }
+
+        .sub-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .btn-secondary {
+            padding: 10px 10px;
+            border-radius: 12px;
+            border: 1px solid #E2E8F0;
+            background-color: #F8FAFC;
+            color: #475569;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn-secondary-rose {
+            background-color: #FFF1F2;
+            border-color: #FECDD3;
+            color: #E11D48;
+        }
+
+        /* لوحة تايمر الرضاعة المباشر */
+        .live-panel {
+            background-color: #FFF1F2;
+            border: 2px solid #FDA4AF;
+            border-radius: 18px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .live-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .live-badge {
+            background-color: #FFFFFF;
+            color: #E11D48;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 5px 10px;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dot-live {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #E11D48;
+            display: inline-block;
+            animation: blink 1s infinite;
+        }
+
+        .dot-paused {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #D97706;
+            display: inline-block;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.2; }
+        }
+
+        .live-side-tag {
+            background-color: #FFE4E6;
+            color: #9F1239;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 5px 10px;
+            border-radius: 10px;
+        }
+
+        .live-timer-wrap {
+            text-align: center;
+            background-color: #FFFFFF;
+            border-radius: 14px;
+            padding: 10px;
+            border: 1px solid #FFE4E6;
+        }
+
+        .live-timer-digits {
+            font-size: 36px;
+            font-weight: 900;
+            color: #1E293B;
+            font-variant-numeric: tabular-nums;
+            direction: ltr;
+        }
+
+        .live-split {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            font-size: 12px;
+            color: #64748B;
+            margin-top: 4px;
+            font-weight: 600;
+        }
+
+        .live-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .btn-live-ctrl {
+            background-color: #FFFFFF;
+            border: 1.5px solid #FECDD3;
+            color: #1E293B;
+            padding: 11px 8px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .live-finish-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-cancel-live {
+            background-color: #FFFFFF;
+            border: 1.5px solid #FECACA;
+            color: #DC2626;
+            padding: 0 14px;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        /* قسم إحصائيات وتوازن الثديين */
+        .section-card {
+            background-color: #FFFFFF;
+            border-radius: 24px;
+            padding: 20px;
+            border: 1px solid #F1F5F9;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+        }
+
+        .section-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 17px;
+            font-weight: 800;
+            color: #1E293B;
+        }
+
+        .section-sub {
+            font-size: 12px;
+            color: #64748B;
+        }
+
+        .filter-pills {
+            display: inline-flex;
+            background-color: #F1F5F9;
+            padding: 4px;
+            border-radius: 12px;
+            gap: 4px;
+        }
+
+        .pill-btn {
+            border: none;
+            background: transparent;
+            color: #64748B;
+            padding: 6px 12px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .pill-btn.active {
+            background-color: #FFFFFF;
+            color: #E11D48;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+        }
+
+        .stats-three-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        @media (min-width: 640px) {
+            .stats-three-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .breast-stat-box {
+            border-radius: 16px;
+            padding: 14px;
+        }
+
+        .box-right { background-color: #FFF1F2; border: 1px solid #FFE4E6; }
+        .box-left { background-color: #F0F9FF; border: 1px solid #E0F2FE; }
+        .box-bottle { background-color: #FFFBEB; border: 1px solid #FEF3C7; }
+
+        .stat-box-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+
+        .stat-box-name {
+            font-size: 14px;
+            font-weight: 800;
+            color: #1E293B;
+        }
+
+        .stat-count-badge {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 10px;
+            background-color: #FFFFFF;
+        }
+
+        .stat-duration-big {
+            font-size: 20px;
+            font-weight: 900;
+        }
+
+        .stat-avg-small {
+            font-size: 11px;
+            color: #64748B;
+            margin-top: 3px;
+        }
+
+        /* شريط المقارنة */
+        .progress-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 14px;
+            background-color: #F1F5F9;
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            margin-bottom: 14px;
+        }
+
+        .progress-right {
+            background-color: #E11D48;
+            height: 100%;
+            transition: width 0.4s ease;
+        }
+
+        .progress-left {
+            background-color: #0284C7;
+            height: 100%;
+            transition: width 0.4s ease;
+        }
+
+        .advice-box {
+            border-radius: 14px;
+            padding: 12px 14px;
+            background-color: #FFFBF7;
+            border: 1px solid #FDE68A;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .advice-icon {
+            font-size: 20px;
+        }
+
+        .advice-title {
+            font-size: 13px;
+            font-weight: 800;
+            color: #1E293B;
+        }
+
+        .advice-sub {
+            font-size: 12px;
+            color: #64748B;
+            margin-top: 2px;
+        }
+
+        /* السجل الزمني */
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 360px;
+            overflow-y: auto;
+        }
+
+        .history-item {
+            background-color: #FFFBF7;
+            border: 1px solid #F1F5F9;
+            border-radius: 16px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .history-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .history-emoji {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .history-title-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .history-type {
+            font-size: 14px;
+            font-weight: 800;
+            color: #1E293B;
+        }
+
+        .history-tag {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 8px;
+        }
+
+        .history-dur-tag {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 8px;
+            background-color: #FEF3C7;
+            color: #92400E;
+        }
+
+        .history-meta {
+            font-size: 11px;
+            color: #64748B;
+            margin-top: 3px;
+        }
+
+        .del-btn {
+            background-color: #FFFFFF;
+            border: 1px solid #FECACA;
+            color: #DC2626;
+            padding: 6px 10px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        /* النوافذ المنبثقة (Modals) */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(15, 23, 42, 0.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 100;
+        }
+
+        .modal-card {
+            background-color: #FFFFFF;
+            border-radius: 24px;
+            padding: 20px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .modal-title {
+            font-size: 17px;
+            font-weight: 800;
+            color: #1E293B;
+        }
+
+        .close-x {
+            background: #F1F5F9;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            color: #475569;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: #1E293B;
+            margin-bottom: 5px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 11px 12px;
+            border-radius: 12px;
+            border: 1.5px solid #CBD5E1;
+            background-color: #FFFFFF;
+            color: #1E293B;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* شريط الإشعارات السريعة (Toast) */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #1E293B;
+            color: #FFFFFF;
+            padding: 12px 20px;
+            border-radius: 16px;
+            font-size: 13px;
+            font-weight: 700;
+            z-index: 200;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            max-width: 90vw;
+        }
+
+        /* شريط إيقاف التنبيه الصوتي */
+        .alarm-banner {
+            background-color: #FEF2F2;
+            border: 2px solid #EF4444;
+            border-radius: 16px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .btn-stop-alarm {
+            background-color: #DC2626;
+            color: #FFFFFF;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الهيدر -->
+    <header class="app-header">
+        <div class="header-inner">
+            <div class="brand">
+                <div class="brand-icon">👶</div>
+                <div>
+                    <div class="brand-title">رفيق الأم</div>
+                    <div class="brand-sub">متابعة الرضاعة والحفاضات</div>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button type="button" class="icon-btn" onclick="playGentleChime()" title="تجربة صوت التنبيه">
+                    <span>🔔</span>
+                    <span>تجربة الصوت</span>
+                </button>
+                <button type="button" class="icon-btn" onclick="openSettingsModal()">
+                    <span>⚙️</span>
+                    <span>الإعدادات</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- شريط إيقاف التنبيه عند الرنين -->
+        <div id="alarmBanner" class="alarm-banner hidden">
+            <div>
+                <div style="font-weight:800; color:#991B1B; font-size:14px;" id="alarmBannerText">حان موعد الرضاعة الآن!</div>
+                <div style="font-size:12px; color:#B91C1C;">اضغطي لإيقاف التنبيه أو سجلي النشاط</div>
+            </div>
+            <button type="button" class="btn-stop-alarm" onclick="stopAlarmSound()">إيقاف الصوت</button>
+        </div>
+
+        <!-- ملخص اليوم -->
+        <section class="today-bar">
+            <div class="mini-stat">
+                <div class="mini-stat-label">رضعات اليوم</div>
+                <div class="mini-stat-val text-rose" id="todayFeedsCount">0</div>
+            </div>
+            <div class="mini-stat">
+                <div class="mini-stat-label">مدة رضاعة اليوم</div>
+                <div class="mini-stat-val text-amber" id="todayFeedMinutes">0 د</div>
+            </div>
+            <div class="mini-stat">
+                <div class="mini-stat-label">حفاضات اليوم</div>
+                <div class="mini-stat-val text-sky" id="todayDiapersCount">0</div>
+            </div>
+        </section>
+
+        <!-- البطاقات الرئيسية (الرضاعة + البامبرز) -->
+        <section class="cards-grid">
+            <!-- 1. بطاقة الرضاعة -->
+            <div class="card" id="feedCard">
+                <div>
+                    <div class="card-header">
+                        <div class="card-title-wrap">
+                            <div class="card-badge-icon bg-rose-soft">🍼</div>
+                            <div>
+                                <div class="card-title">الرضاعة</div>
+                                <div class="card-interval" id="feedIntervalLabel">تنبيه كل ساعتين</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="last-info-box last-info-rose">
+                        <div class="info-row">
+                            <span class="info-label">انتهاء آخر رضعة:</span>
+                            <span class="info-val" id="lastFeedTime">لم يتم التسجيل بعد</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">منذ:</span>
+                            <span class="info-val" id="lastFeedElapsed">--</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">التفاصيل:</span>
+                            <span class="info-val" id="lastFeedDetail">--</span>
+                        </div>
+                    </div>
+
+                    <div class="countdown-box">
+                        <div class="countdown-label" id="feedTimerStatus">الوقت المتبقي للرضعة القادمة</div>
+                        <div class="countdown-digits text-rose" id="feedCountdown">02:00:00</div>
+                        <div class="countdown-target" id="nextFeedTargetTime">الموعد المتوقع: --:--</div>
+                    </div>
+                </div>
+
+                <!-- التحكم في الرضاعة -->
+                <div>
+                    <!-- وضع الاستعداد (قبل بدء التايمر) -->
+                    <div id="idleFeedControls">
+                        <div class="choice-grid">
+                            <button type="button" class="choice-btn active-rose" data-feed="طبيعية - يمين" onclick="selectFeedType('طبيعية - يمين')">
+                                طبيعية (يمين)
+                            </button>
+                            <button type="button" class="choice-btn" data-feed="طبيعية - يسار" onclick="selectFeedType('طبيعية - يسار')">
+                                طبيعية (يسار)
+                            </button>
+                            <button type="button" class="choice-btn" data-feed="رضاعة صناعية" onclick="selectFeedType('رضاعة صناعية')">
+                                صناعية 🍼
+                            </button>
+                        </div>
+
+                        <button type="button" class="btn-primary btn-rose" onclick="startLiveFeed()">
+                            <span>▶️</span>
+                            <span>بدء الرضاعة الآن (تايمر)</span>
+                        </button>
+
+                        <div class="sub-actions">
+                            <button type="button" class="btn-secondary btn-secondary-rose" onclick="recordFeedNow()">
+                                ⚡ تسجيل فوري بدون تايمر
+                            </button>
+                            <button type="button" class="btn-secondary" onclick="openCustomTimeModal('feed')">
+                                🕒 إضافة وقت سابق
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- وضع التايمر المباشر (أثناء الرضاعة) -->
+                    <div id="activeFeedPanel" class="live-panel hidden">
+                        <div class="live-top">
+                            <span class="live-badge">
+                                <span id="liveDot" class="dot-live"></span>
+                                <span id="liveStatusText">جاري الرضاعة الآن...</span>
+                            </span>
+                            <span class="live-side-tag" id="liveCurrentSideBadge">طبيعية - يمين</span>
+                        </div>
+
+                        <div class="live-timer-wrap">
+                            <div class="live-timer-digits" id="liveFeedTimerDisplay">00:00:00</div>
+                            <div class="live-split" id="liveSideBreakdown">
+                                <span>يمين: <strong id="liveRightTime" style="color:#E11D48;">00:00</strong></span>
+                                <span>|</span>
+                                <span>يسار: <strong id="liveLeftTime" style="color:#0284C7;">00:00</strong></span>
+                            </div>
+                        </div>
+
+                        <div class="live-controls">
+                            <button type="button" class="btn-live-ctrl" id="pauseResumeBtn" onclick="togglePauseLiveFeed()">
+                                ⏸️ إيقاف مؤقت
+                            </button>
+                            <button type="button" class="btn-live-ctrl" id="switchSideBtn" onclick="switchLiveFeedSide()">
+                                🔄 تبديل للثدي الآخر
+                            </button>
+                        </div>
+
+                        <div class="live-finish-row">
+                            <button type="button" class="btn-primary btn-green" onclick="finishLiveFeed()">
+                                <span>✅</span>
+                                <span>إنهاء الرضاعة وحفظها</span>
+                            </button>
+                            <button type="button" class="btn-cancel-live" onclick="cancelLiveFeed()" title="إلغاء">
+                                ✕
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. بطاقة البامبرز -->
+            <div class="card" id="diaperCard">
+                <div>
+                    <div class="card-header">
+                        <div class="card-title-wrap">
+                            <div class="card-badge-icon bg-sky-soft">🧷</div>
+                            <div>
+                                <div class="card-title">تغيير البامبرز</div>
+                                <div class="card-interval" id="diaperIntervalLabel">تنبيه كل 5 ساعات</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="last-info-box last-info-sky">
+                        <div class="info-row">
+                            <span class="info-label">آخر تغيير:</span>
+                            <span class="info-val" id="lastDiaperTime">لم يتم التسجيل بعد</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">منذ:</span>
+                            <span class="info-val" id="lastDiaperElapsed">--</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">الحالة:</span>
+                            <span class="info-val" id="lastDiaperDetail">--</span>
+                        </div>
+                    </div>
+
+                    <div class="countdown-box">
+                        <div class="countdown-label" id="diaperTimerStatus">الوقت المتبقي للتغيير القادم</div>
+                        <div class="countdown-digits text-sky" id="diaperCountdown">05:00:00</div>
+                        <div class="countdown-target" id="nextDiaperTargetTime">الموعد المتوقع: --:--</div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="choice-grid">
+                        <button type="button" class="choice-btn active-sky" data-diaper="بلل فقط 💧" onclick="selectDiaperType('بلل فقط 💧')">
+                            بلل 💧
+                        </button>
+                        <button type="button" class="choice-btn" data-diaper="براز 💩" onclick="selectDiaperType('براز 💩')">
+                            براز 💩
+                        </button>
+                        <button type="button" class="choice-btn" data-diaper="كلاهما 💧💩" onclick="selectDiaperType('كلاهما 💧💩')">
+                            كلاهما 💧💩
+                        </button>
+                    </div>
+
+                    <button type="button" class="btn-primary btn-sky" onclick="recordDiaperNow()">
+                        <span>✨</span>
+                        <span>سجلي تغيير البامبرز الآن</span>
+                    </button>
+
+                    <div style="margin-top: 10px;">
+                        <button type="button" class="btn-secondary" style="width:100%;" onclick="openCustomTimeModal('diaper')">
+                            🕒 إضافة وقت سابق لتغيير الحفاض
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم إحصائيات وتوازن الثديين -->
+        <section class="section-card">
+            <div class="section-header">
+                <div>
+                    <div class="section-title">📊 إحصائيات الرضاعة وتوازن الثديين</div>
+                    <div class="section-sub">مقارنة عدد المرات ومدة كل ثدي</div>
+                </div>
+                <div class="filter-pills">
+                    <button type="button" class="pill-btn active" id="periodToday" onclick="setStatsPeriod('today')">اليوم</button>
+                    <button type="button" class="pill-btn" id="periodWeek" onclick="setStatsPeriod('week')">آخر 7 أيام</button>
+                    <button type="button" class="pill-btn" id="periodAll" onclick="setStatsPeriod('all')">الكل</button>
+                </div>
+            </div>
+
+            <div class="stats-three-grid">
+                <div class="breast-stat-box box-right">
+                    <div class="stat-box-top">
+                        <span class="stat-box-name">الثدي الأيمن</span>
+                        <span class="stat-count-badge text-rose" id="statRightCount">0 مرات</span>
+                    </div>
+                    <div class="stat-duration-big text-rose" id="statRightDuration">0 دقيقة</div>
+                    <div class="stat-avg-small" id="statRightAvg">متوسط الرضعة: --</div>
+                </div>
+
+                <div class="breast-stat-box box-left">
+                    <div class="stat-box-top">
+                        <span class="stat-box-name">الثدي الأيسر</span>
+                        <span class="stat-count-badge text-sky" id="statLeftCount">0 مرات</span>
+                    </div>
+                    <div class="stat-duration-big text-sky" id="statLeftDuration">0 دقيقة</div>
+                    <div class="stat-avg-small" id="statLeftAvg">متوسط الرضعة: --</div>
+                </div>
+
+                <div class="breast-stat-box box-bottle">
+                    <div class="stat-box-top">
+                        <span class="stat-box-name">رضاعة صناعية 🍼</span>
+                        <span class="stat-count-badge text-amber" id="statBottleCount">0 مرات</span>
+                    </div>
+                    <div class="stat-duration-big text-amber" id="statBottleDuration">0 دقيقة</div>
+                    <div class="stat-avg-small" id="statTotalFeedTime">إجمالي الرضاعة: 0 د</div>
+                </div>
+            </div>
+
+            <div>
+                <div class="progress-labels">
+                    <span class="text-rose">الأيمن (<span id="rightPercentLabel">50%</span>)</span>
+                    <span style="color:#64748B;">توازن الوقت</span>
+                    <span class="text-sky">الأيسر (<span id="leftPercentLabel">50%</span>)</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-right" id="rightBalanceBar" style="width: 50%;"></div>
+                    <div class="progress-left" id="leftBalanceBar" style="width: 50%;"></div>
+                </div>
+            </div>
+
+            <div class="advice-box" id="balanceAdviceBox">
+                <span class="advice-icon" id="balanceIcon">⚖️</span>
+                <div>
+                    <div class="advice-title" id="balanceTitle">لا توجد بيانات كافية للمقارنة بعد</div>
+                    <div class="advice-sub" id="balanceSubtitle">ابدئي باستخدام تايمر الرضاعة لحساب مدة كل ثدي تلقائياً.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم السجل الزمني -->
+        <section class="section-card">
+            <div class="section-header">
+                <div>
+                    <div class="section-title">📋 سجل الرضاعة والحفاضات</div>
+                    <div class="section-sub">محفوظ تلقائياً على جهازك</div>
+                </div>
+                <div class="filter-pills">
+                    <button type="button" class="pill-btn active" id="histAll" onclick="setHistoryFilter('all')">الكل</button>
+                    <button type="button" class="pill-btn" id="histFeed" onclick="setHistoryFilter('feed')">الرضاعة</button>
+                    <button type="button" class="pill-btn" id="histDiaper" onclick="setHistoryFilter('diaper')">البامبرز</button>
+                </div>
+            </div>
+
+            <div class="history-list" id="historyList">
+                <!-- يتم تعبئة السجلات هنا -->
+            </div>
+        </section>
+    </main>
+
+    <!-- نافذة إضافة وقت سابق -->
+    <div id="customTimeModal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="modal-head">
+                <div class="modal-title" id="modalTitle">إضافة وقت سابق</div>
+                <button type="button" class="close-x" onclick="closeCustomTimeModal()">✕</button>
+            </div>
+            <form onsubmit="saveCustomRecord(event)">
+                <input type="hidden" id="modalRecordType">
+                <div class="form-group">
+                    <label class="form-label">الوقت والتاريخ:</label>
+                    <input type="datetime-local" id="customDateTimeInput" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">النوع / التفاصيل:</label>
+                    <select id="customDetailSelect" class="form-input"></select>
+                </div>
+                <div class="form-group" id="customDurationGroup">
+                    <label class="form-label">مدة الرضاعة بالدقائق (اختياري):</label>
+                    <input type="number" id="customDurationInput" class="form-input" min="0" max="180" placeholder="مثلاً: 15">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">ملاحظة (اختياري):</label>
+                    <input type="text" id="customNoteInput" class="form-input" placeholder="أي ملاحظة إضافية...">
+                </div>
+                <button type="submit" class="btn-primary btn-rose">حفظ السجل</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة الإعدادات -->
+    <div id="settingsModal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="modal-head">
+                <div class="modal-title">⚙️ إعدادات التنبيهات</div>
+                <button type="button" class="close-x" onclick="closeSettingsModal()">✕</button>
+            </div>
+            <form onsubmit="saveSettings(event)">
+                <div class="form-group">
+                    <label class="form-label">التذكير بالرضاعة كل (بالساعات):</label>
+                    <input type="number" step="0.5" min="0.5" max="12" id="settingFeedHours" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">التذكير بتغيير البامبرز كل (بالساعات):</label>
+                    <input type="number" step="0.5" min="0.5" max="12" id="settingDiaperHours" class="form-input" required>
+                </div>
+                <button type="submit" class="btn-primary btn-sky">حفظ الإعدادات</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- رسالة تنبيه سريعة -->
+    <div id="toastBox" class="toast hidden"></div>
+
+    <script>
+        const STORAGE_KEY = 'rafeeq_alom_app_v3';
+
+        let appState = {
+            records: [],
+            settings: {
+                feedIntervalMinutes: 120,   // ساعتين
+                diaperIntervalMinutes: 300  // 5 ساعات
+            },
+            alarmsTriggered: {
+                feed: false,
+                diaper: false
+            },
+            activeFeed: null
+        };
+
+        let selectedFeedType = 'طبيعية - يمين';
+        let selectedDiaperType = 'بلل فقط 💧';
+        let currentStatsPeriod = 'today';
+        let currentHistoryFilter = 'all';
+        let audioCtx = null;
+        let alarmTimerId = null;
+
+        window.onload = function() {
+            loadState();
+            updateIntervalLabels();
+            syncLiveFeedUI();
+            renderHistory();
+            renderBreastStats();
+            updateAllTimers();
+            setInterval(updateAllTimers, 1000);
+        };
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('baby_care_tracker_v2') || localStorage.getItem('baby_care_tracker_v1');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    appState.records = Array.isArray(parsed.records) ? parsed.records : [];
+                    if (parsed.settings) {
+                        appState.settings.feedIntervalMinutes = parsed.settings.feedIntervalMinutes || 120;
+                        appState.settings.diaperIntervalMinutes = parsed.settings.diaperIntervalMinutes || 300;
+                    }
+                    if (parsed.alarmsTriggered) {
+                        appState.alarmsTriggered = parsed.alarmsTriggered;
+                    }
+                    appState.activeFeed = parsed.activeFeed || null;
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        // اختيار نوع الرضاعة
+        function selectFeedType(type) {
+            selectedFeedType = type;
+            document.querySelectorAll('[data-feed]').forEach(btn => {
+                if (btn.getAttribute('data-feed') === type) {
+                    btn.classList.add('active-rose');
+                } else {
+                    btn.classList.remove('active-rose');
+                }
+            });
+        }
+
+        // اختيار حالة البامبرز
+        function selectDiaperType(type) {
+            selectedDiaperType = type;
+            document.querySelectorAll('[data-diaper]').forEach(btn => {
+                if (btn.getAttribute('data-diaper') === type) {
+                    btn.classList.add('active-sky');
+                } else {
+                    btn.classList.remove('active-sky');
+                }
+            });
+        }
+
+        // بدء تايمر الرضاعة المباشر
+        function startLiveFeed() {
+            unlockAudio();
+            const now = Date.now();
+            appState.activeFeed = {
+                isActive: true,
+                isPaused: false,
+                startTimestamp: now,
+                currentSide: selectedFeedType,
+                lastSegmentStart: now,
+                accumulatedRightSec: 0,
+                accumulatedLeftSec: 0,
+                accumulatedBottleSec: 0
+            };
+            appState.alarmsTriggered.feed = false;
+            stopAlarmSound();
+            saveState();
+            syncLiveFeedUI();
+            updateAllTimers();
+            showToast('بدأ تايمر الرضاعة (' + selectedFeedType + ')');
+        }
+
+        function getLiveDurations(now = Date.now()) {
+            const af = appState.activeFeed;
+            if (!af || !af.isActive) return { rightSec: 0, leftSec: 0, bottleSec: 0, totalSec: 0 };
+
+            let rightSec = af.accumulatedRightSec || 0;
+            let leftSec = af.accumulatedLeftSec || 0;
+            let bottleSec = af.accumulatedBottleSec || 0;
+
+            if (!af.isPaused && af.lastSegmentStart) {
+                const delta = Math.max(0, Math.floor((now - af.lastSegmentStart) / 1000));
+                if (af.currentSide === 'طبيعية - يمين') rightSec += delta;
+                else if (af.currentSide === 'طبيعية - يسار') leftSec += delta;
+                else bottleSec += delta;
+            }
+
+            return {
+                rightSec,
+                leftSec,
+                bottleSec,
+                totalSec: rightSec + leftSec + bottleSec
+            };
+        }
+
+        function commitSegment(now = Date.now()) {
+            const af = appState.activeFeed;
+            if (!af || af.isPaused || !af.lastSegmentStart) return;
+            const delta = Math.max(0, Math.floor((now - af.lastSegmentStart) / 1000));
+            if (af.currentSide === 'طبيعية - يمين') af.accumulatedRightSec += delta;
+            else if (af.currentSide === 'طبيعية - يسار') af.accumulatedLeftSec += delta;
+            else af.accumulatedBottleSec += delta;
+            af.lastSegmentStart = now;
+        }
+
+        function togglePauseLiveFeed() {
+            const af = appState.activeFeed;
+            if (!af || !af.isActive) return;
+            const now = Date.now();
+            if (!af.isPaused) {
+                commitSegment(now);
+                af.isPaused = true;
+                af.lastSegmentStart = null;
+                showToast('تم إيقاف المؤقت مؤقتاً');
+            } else {
+                af.isPaused = false;
+                af.lastSegmentStart = now;
+                showToast('تم استئناف الرضاعة');
+            }
+            saveState();
+            syncLiveFeedUI();
+            updateAllTimers();
+        }
+
+        function switchLiveFeedSide() {
+            const af = appState.activeFeed;
+            if (!af || !af.isActive) return;
+            const now = Date.now();
+            commitSegment(now);
+            if (!af.isPaused) af.lastSegmentStart = now;
+
+            af.currentSide = (af.currentSide === 'طبيعية - يمين') ? 'طبيعية - يسار' : 'طبيعية - يمين';
+            saveState();
+            syncLiveFeedUI();
+            updateAllTimers();
+            showToast('تم التبديل إلى: ' + af.currentSide);
+        }
+
+        function finishLiveFeed() {
+            const af = appState.activeFeed;
+            if (!af || !af.isActive) return;
+            const endTimestamp = Date.now();
+            commitSegment(endTimestamp);
+
+            const rightSec = af.accumulatedRightSec || 0;
+            const leftSec = af.accumulatedLeftSec || 0;
+            const bottleSec = af.accumulatedBottleSec || 0;
+            const totalSec = rightSec + leftSec + bottleSec;
+
+            let detailLabel = af.currentSide;
+            let noteText = '';
+            if (rightSec > 0 && leftSec > 0) {
+                detailLabel = 'طبيعية (يمين ويسار)';
+                noteText = `يمين: ${formatDurationShort(rightSec)} | يسار: ${formatDurationShort(leftSec)}`;
+            } else if (totalSec > 0) {
+                noteText = `المدة: ${formatDurationShort(totalSec)}`;
+            }
+
+            addRecord('feed', endTimestamp, detailLabel, noteText, {
+                startTimestamp: af.startTimestamp,
+                endTimestamp: endTimestamp,
+                durationSeconds: totalSec,
+                rightSeconds: rightSec,
+                leftSeconds: leftSec,
+                bottleSeconds: bottleSec
+            });
+
+            appState.activeFeed = null;
+            appState.alarmsTriggered.feed = false;
+            stopAlarmSound();
+            saveState();
+            syncLiveFeedUI();
+            renderHistory();
+            renderBreastStats();
+            updateAllTimers();
+
+            const durMsg = totalSec > 0 ? ` (${formatDurationShort(totalSec)})` : '';
+            showToast(`تم حفظ الرضاعة${durMsg} وبدأ عداد الساعتين!`);
+        }
+
+        function cancelLiveFeed() {
+            appState.activeFeed = null;
+            saveState();
+            syncLiveFeedUI();
+            updateAllTimers();
+            showToast('تم إلغاء المؤقت');
+        }
+
+        function syncLiveFeedUI() {
+            const idleEl = document.getElementById('idleFeedControls');
+            const activeEl = document.getElementById('activeFeedPanel');
+            const af = appState.activeFeed;
+
+            if (af && af.isActive) {
+                idleEl.classList.add('hidden');
+                activeEl.classList.remove('hidden');
+                document.getElementById('liveCurrentSideBadge').textContent = af.currentSide;
+
+                const switchBtn = document.getElementById('switchSideBtn');
+                const splitEl = document.getElementById('liveSideBreakdown');
+                if (af.currentSide === 'رضاعة صناعية') {
+                    switchBtn.classList.add('hidden');
+                    splitEl.classList.add('hidden');
+                } else {
+                    switchBtn.classList.remove('hidden');
+                    splitEl.classList.remove('hidden');
+                }
+
+                const pauseBtn = document.getElementById('pauseResumeBtn');
+                const dot = document.getElementById('liveDot');
+                const statusTxt = document.getElementById('liveStatusText');
+                if (af.isPaused) {
+                    pauseBtn.textContent = '▶️ استئناف';
+                    dot.className = 'dot-paused';
+                    statusTxt.textContent = 'متوقف مؤقتاً';
+                } else {
+                    pauseBtn.textContent = '⏸️ إيقاف مؤقت';
+                    dot.className = 'dot-live';
+                    statusTxt.textContent = 'جاري الرضاعة الآن...';
+                }
+            } else {
+                idleEl.classList.remove('hidden');
+                activeEl.classList.add('hidden');
+            }
+        }
+
+        // تسجيل فوري بدون تايمر
+        function recordFeedNow() {
+            unlockAudio();
+            const now = Date.now();
+            addRecord('feed', now, selectedFeedType, '', {
+                startTimestamp: now,
+                endTimestamp: now,
+                durationSeconds: 0,
+                rightSeconds: 0,
+                leftSeconds: 0,
+                bottleSeconds: 0
+            });
+            appState.alarmsTriggered.feed = false;
+            stopAlarmSound();
+            saveState();
+            renderHistory();
+            renderBreastStats();
+            updateAllTimers();
+            showToast('تم تسجيل الرضعة وضبط المنبه!');
+        }
+
+        // تسجيل تغيير البامبرز
+        function recordDiaperNow() {
+            unlockAudio();
+            const now = Date.now();
+            addRecord('diaper', now, selectedDiaperType, '');
+            appState.alarmsTriggered.diaper = false;
+            stopAlarmSound();
+            saveState();
+            renderHistory();
+            updateAllTimers();
+            showToast('تم تسجيل تغيير البامبرز وضبط المنبه!');
+        }
+
+        function addRecord(type, timestamp, detail, note, extra = {}) {
+            appState.records.push({
+                id: 'id_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                type,
+                timestamp,
+                detail,
+                note: note || '',
+                ...extra
+            });
+            appState.records.sort((a, b) => b.timestamp - a.timestamp);
+        }
+
+        function deleteRecord(id) {
+            appState.records = appState.records.filter(r => r.id !== id);
+            saveState();
+            renderHistory();
+            renderBreastStats();
+            updateAllTimers();
+            showToast('تم حذف السجل');
+        }
+
+        // تحديث جميع العدادات كل ثانية
+        function updateAllTimers() {
+            const now = Date.now();
+
+            // 1. تحديث تايمر الرضاعة المباشر
+            if (appState.activeFeed && appState.activeFeed.isActive) {
+                const dur = getLiveDurations(now);
+                document.getElementById('liveFeedTimerDisplay').textContent = formatHHMMSS(dur.totalSec * 1000);
+                document.getElementById('liveRightTime').textContent = formatMMSS(dur.rightSec);
+                document.getElementById('liveLeftTime').textContent = formatMMSS(dur.leftSec);
+            }
+
+            // 2. إحصائيات اليوم العلوية
+            const startOfDay = new Date();
+            startOfDay.setHours(0, 0, 0, 0);
+            const dayStartMs = startOfDay.getTime();
+
+            const todayFeeds = appState.records.filter(r => r.type === 'feed' && r.timestamp >= dayStartMs);
+            const todayDiapers = appState.records.filter(r => r.type === 'diaper' && r.timestamp >= dayStartMs);
+            const totalTodaySec = todayFeeds.reduce((sum, r) => sum + (r.durationSeconds || 0), 0);
+
+            document.getElementById('todayFeedsCount').textContent = todayFeeds.length;
+            document.getElementById('todayDiapersCount').textContent = todayDiapers.length;
+            document.getElementById('todayFeedMinutes').textContent = Math.round(totalTodaySec / 60) + ' د';
+
+            // 3. تحديث عداد الرضاعة
+            const latestFeed = appState.records.find(r => r.type === 'feed') || null;
+            const feedIntervalMs = appState.settings.feedIntervalMinutes * 60 * 1000;
+            updateSingleCard({
+                type: 'feed',
+                latest: latestFeed,
+                intervalMs: feedIntervalMs,
+                lastTimeEl: document.getElementById('lastFeedTime'),
+                elapsedEl: document.getElementById('lastFeedElapsed'),
+                detailEl: document.getElementById('lastFeedDetail'),
+                countdownEl: document.getElementById('feedCountdown'),
+                statusEl: document.getElementById('feedTimerStatus'),
+                targetEl: document.getElementById('nextFeedTargetTime'),
+                cardEl: document.getElementById('feedCard'),
+                alarmClass: 'alarm-rose',
+                normalColor: 'text-rose'
+            }, now);
+
+            // 4. تحديث عداد البامبرز
+            const latestDiaper = appState.records.find(r => r.type === 'diaper') || null;
+            const diaperIntervalMs = appState.settings.diaperIntervalMinutes * 60 * 1000;
+            updateSingleCard({
+                type: 'diaper',
+                latest: latestDiaper,
+                intervalMs: diaperIntervalMs,
+                lastTimeEl: document.getElementById('lastDiaperTime'),
+                elapsedEl: document.getElementById('lastDiaperElapsed'),
+                detailEl: document.getElementById('lastDiaperDetail'),
+                countdownEl: document.getElementById('diaperCountdown'),
+                statusEl: document.getElementById('diaperTimerStatus'),
+                targetEl: document.getElementById('nextDiaperTargetTime'),
+                cardEl: document.getElementById('diaperCard'),
+                alarmClass: 'alarm-sky',
+                normalColor: 'text-sky'
+            }, now);
+        }
+
+        function updateSingleCard(cfg, now) {
+            if (cfg.type === 'feed' && appState.activeFeed && appState.activeFeed.isActive) {
+                cfg.countdownEl.textContent = 'جاري الرضاعة';
+                cfg.countdownEl.style.fontSize = '26px';
+                cfg.countdownEl.className = 'countdown-digits text-rose';
+                cfg.statusEl.textContent = 'سيبدأ عداد الساعتين فور الانتهاء';
+                cfg.targetEl.textContent = 'اضغطي إنهاء الرضاعة عند الانتهاء';
+                cfg.cardEl.classList.remove(cfg.alarmClass);
+                if (cfg.latest) {
+                    cfg.lastTimeEl.textContent = formatTimeAr(cfg.latest.timestamp);
+                    cfg.elapsedEl.textContent = formatElapsedAr(now - cfg.latest.timestamp);
+                    cfg.detailEl.textContent = cfg.latest.detail;
+                }
+                return;
+            } else {
+                cfg.countdownEl.style.fontSize = '40px';
+            }
+
+            if (!cfg.latest) {
+                cfg.lastTimeEl.textContent = 'لم يتم التسجيل بعد';
+                cfg.elapsedEl.textContent = '--';
+                cfg.detailEl.textContent = '--';
+                cfg.countdownEl.textContent = formatHHMMSS(cfg.intervalMs);
+                cfg.countdownEl.className = 'countdown-digits ' + cfg.normalColor;
+                cfg.statusEl.textContent = 'في انتظار أول تسجيل';
+                cfg.targetEl.textContent = 'اضغطي على الزر بالأسفل للبدء';
+                cfg.cardEl.classList.remove(cfg.alarmClass);
+                return;
+            }
+
+            const lastTs = cfg.latest.timestamp;
+            const elapsedMs = Math.max(0, now - lastTs);
+            const targetTs = lastTs + cfg.intervalMs;
+            const remainingMs = targetTs - now;
+
+            cfg.lastTimeEl.textContent = formatTimeAr(lastTs);
+            cfg.elapsedEl.textContent = formatElapsedAr(elapsedMs);
+            const durText = (cfg.latest.durationSeconds > 0) ? ` (${formatDurationShort(cfg.latest.durationSeconds)})` : '';
+            cfg.detailEl.textContent = cfg.latest.detail + durText;
+            cfg.targetEl.textContent = 'الموعد المتوقع: ' + formatTimeAr(targetTs);
+
+            if (remainingMs > 0) {
+                cfg.countdownEl.textContent = formatHHMMSS(remainingMs);
+                cfg.countdownEl.className = 'countdown-digits ' + cfg.normalColor;
+                cfg.statusEl.textContent = cfg.type === 'feed' ? 'الوقت المتبقي للرضعة القادمة' : 'الوقت المتبقي للتغيير القادم';
+                cfg.cardEl.classList.remove(cfg.alarmClass);
+            } else {
+                const overdueMs = Math.abs(remainingMs);
+                cfg.countdownEl.textContent = '+' + formatHHMMSS(overdueMs);
+                cfg.countdownEl.className = 'countdown-digits text-danger';
+                cfg.statusEl.textContent = cfg.type === 'feed' ? '⚠️ حان موعد الرضاعة!' : '⚠️ حان موعد تغيير البامبرز!';
+                cfg.cardEl.classList.add(cfg.alarmClass);
+
+                if (!appState.alarmsTriggered[cfg.type]) {
+                    appState.alarmsTriggered[cfg.type] = true;
+                    saveState();
+                    triggerAlarm(cfg.type === 'feed' ? '🍼 حان موعد رضاعة الطفل الآن!' : '🧷 حان موعد تغيير البامبرز الآن!');
+                }
+            }
+        }
+
+        // إحصائيات ومقارنة الثديين
+        function setStatsPeriod(period) {
+            currentStatsPeriod = period;
+            document.getElementById('periodToday').classList.toggle('active', period === 'today');
+            document.getElementById('periodWeek').classList.toggle('active', period === 'week');
+            document.getElementById('periodAll').classList.toggle('active', period === 'all');
+            renderBreastStats();
+        }
+
+        function renderBreastStats() {
+            const now = Date.now();
+            let cutoff = 0;
+            if (currentStatsPeriod === 'today') {
+                const d = new Date();
+                d.setHours(0, 0, 0, 0);
+                cutoff = d.getTime();
+            } else if (currentStatsPeriod === 'week') {
+                cutoff = now - (7 * 24 * 60 * 60 * 1000);
+            }
+
+            const feeds = appState.records.filter(r => r.type === 'feed' && r.timestamp >= cutoff);
+
+            let rightCount = 0, leftCount = 0, bottleCount = 0;
+            let rightSec = 0, leftSec = 0, bottleSec = 0;
+
+            feeds.forEach(r => {
+                if (r.rightSeconds > 0 || r.leftSeconds > 0 || r.bottleSeconds > 0) {
+                    if (r.rightSeconds > 0) { rightCount++; rightSec += r.rightSeconds; }
+                    if (r.leftSeconds > 0) { leftCount++; leftSec += r.leftSeconds; }
+                    if (r.bottleSeconds > 0) { bottleCount++; bottleSec += r.bottleSeconds; }
+                } else {
+                    const dur = r.durationSeconds || 0;
+                    if (r.detail.includes('يمين') && r.detail.includes('يسار')) {
+                        rightCount++; leftCount++;
+                        rightSec += Math.floor(dur / 2);
+                        leftSec += Math.ceil(dur / 2);
+                    } else if (r.detail.includes('يمين')) {
+                        rightCount++; rightSec += dur;
+                    } else if (r.detail.includes('يسار')) {
+                        leftCount++; leftSec += dur;
+                    } else if (r.detail.includes('صناعية')) {
+                        bottleCount++; bottleSec += dur;
+                    }
+                }
+            });
+
+            document.getElementById('statRightCount').textContent = `${rightCount} ${rightCount === 1 ? 'مرة' : 'مرات'}`;
+            document.getElementById('statLeftCount').textContent = `${leftCount} ${leftCount === 1 ? 'مرة' : 'مرات'}`;
+            document.getElementById('statBottleCount').textContent = `${bottleCount} ${bottleCount === 1 ? 'مرة' : 'مرات'}`;
+
+            document.getElementById('statRightDuration').textContent = formatDurationShort(rightSec);
+            document.getElementById('statLeftDuration').textContent = formatDurationShort(leftSec);
+            document.getElementById('statBottleDuration').textContent = formatDurationShort(bottleSec);
+            document.getElementById('statTotalFeedTime').textContent = 'إجمالي الرضاعة: ' + formatDurationShort(rightSec + leftSec + bottleSec);
+
+            document.getElementById('statRightAvg').textContent = (rightCount > 0 && rightSec > 0)
+                ? 'متوسط الرضعة: ' + formatDurationShort(Math.round(rightSec / rightCount)) : 'متوسط الرضعة: --';
+            document.getElementById('statLeftAvg').textContent = (leftCount > 0 && leftSec > 0)
+                ? 'متوسط الرضعة: ' + formatDurationShort(Math.round(leftSec / leftCount)) : 'متوسط الرضعة: --';
+
+            const totalBreastSec = rightSec + leftSec;
+            const totalBreastCnt = rightCount + leftCount;
+            let rightPct = 50, leftPct = 50;
+
+            if (totalBreastSec > 0) {
+                rightPct = Math.round((rightSec / totalBreastSec) * 100);
+                leftPct = 100 - rightPct;
+            } else if (totalBreastCnt > 0) {
+                rightPct = Math.round((rightCount / totalBreastCnt) * 100);
+                leftPct = 100 - rightPct;
+            }
+
+            document.getElementById('rightPercentLabel').textContent = rightPct + '%';
+            document.getElementById('leftPercentLabel').textContent = leftPct + '%';
+            document.getElementById('rightBalanceBar').style.width = rightPct + '%';
+            document.getElementById('leftBalanceBar').style.width = leftPct + '%';
+
+            const iconEl = document.getElementById('balanceIcon');
+            const titleEl = document.getElementById('balanceTitle');
+            const subEl = document.getElementById('balanceSubtitle');
+
+            if (totalBreastSec === 0 && totalBreastCnt === 0) {
+                iconEl.textContent = '⚖️';
+                titleEl.textContent = 'لا توجد رضعات طبيعية مسجلة في هذه الفترة';
+                subEl.textContent = 'استخدمي تايمر الرضاعة لحساب وقت كل ثدي ومقارنتهما تلقائياً.';
+            } else if (totalBreastSec > 0) {
+                const diffSec = Math.abs(rightSec - leftSec);
+                const diffMins = Math.round(diffSec / 60);
+                if (diffSec < 120) {
+                    iconEl.textContent = '🌟';
+                    titleEl.textContent = 'توازن ممتاز بين الجانبين!';
+                    subEl.textContent = 'وقت الرضاعة متقارب جداً بين الثدي الأيمن والأيسر.';
+                } else if (rightSec > leftSec) {
+                    iconEl.textContent = '💡';
+                    const diffTxt = diffMins >= 1 ? `${diffMins} دقيقة` : `${diffSec} ثانية`;
+                    titleEl.textContent = `الثدي الأيمن أخذ وقتاً أطول بـ ${diffTxt}`;
+                    subEl.textContent = 'يُنصح بالبدء بالثدي الأيسر في الرضعة القادمة لتحقيق التوازن.';
+                } else {
+                    iconEl.textContent = '💡';
+                    const diffTxt = diffMins >= 1 ? `${diffMins} دقيقة` : `${diffSec} ثانية`;
+                    titleEl.textContent = `الثدي الأيسر أخذ وقتاً أطول بـ ${diffTxt}`;
+                    subEl.textContent = 'يُنصح بالبدء بالثدي الأيمن في الرضعة القادمة لتحقيق التوازن.';
+                }
+            } else {
+                if (rightCount === leftCount) {
+                    iconEl.textContent = '🌟';
+                    titleEl.textContent = `توازن جيد (${rightCount} مرات لكل جانب)`;
+                    subEl.textContent = 'استخدمي التايمر لحساب الدقائق بدقة أكبر.';
+                } else if (rightCount > leftCount) {
+                    iconEl.textContent = '💡';
+                    titleEl.textContent = `الثدي الأيمن أكثر بـ ${rightCount - leftCount} مرة`;
+                    subEl.textContent = 'يُنصح بالبدء بالثدي الأيسر في الرضعة القادمة.';
+                } else {
+                    iconEl.textContent = '💡';
+                    titleEl.textContent = `الثدي الأيسر أكثر بـ ${leftCount - rightCount} مرة`;
+                    subEl.textContent = 'يُنصح بالبدء بالثدي الأيمن في الرضعة القادمة.';
+                }
+            }
+        }
+
+        // السجل الزمني
+        function setHistoryFilter(filter) {
+            currentHistoryFilter = filter;
+            document.getElementById('histAll').classList.toggle('active', filter === 'all');
+            document.getElementById('histFeed').classList.toggle('active', filter === 'feed');
+            document.getElementById('histDiaper').classList.toggle('active', filter === 'diaper');
+            renderHistory();
+        }
+
+        function renderHistory() {
+            const listEl = document.getElementById('historyList');
+            const items = appState.records.filter(r => currentHistoryFilter === 'all' || r.type === currentHistoryFilter);
+
+            if (items.length === 0) {
+                listEl.innerHTML = `<div style="text-align:center; padding:24px; color:#64748B; font-size:13px;">لا توجد سجلات مسجلة بعد</div>`;
+                return;
+            }
+
+            listEl.innerHTML = items.map(rec => {
+                const isFeed = rec.type === 'feed';
+                const emoji = isFeed ? '🍼' : '🧷';
+                const bgClass = isFeed ? 'bg-rose-soft' : 'bg-sky-soft';
+                const title = isFeed ? 'رضاعة' : 'تغيير بامبرز';
+                const durBadge = (isFeed && rec.durationSeconds > 0)
+                    ? `<span class="history-dur-tag">⏱️ ${formatDurationShort(rec.durationSeconds)}</span>` : '';
+
+                let timeStr = formatTimeAr(rec.timestamp);
+                if (isFeed && rec.startTimestamp && rec.endTimestamp && rec.endTimestamp > rec.startTimestamp) {
+                    const s = new Date(rec.startTimestamp).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+                    const e = new Date(rec.endTimestamp).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+                    timeStr = `${formatTimeAr(rec.endTimestamp)} (من ${s} إلى ${e})`;
+                }
+
+                return `
+                    <div class="history-item">
+                        <div class="history-left">
+                            <div class="history-emoji ${bgClass}">${emoji}</div>
+                            <div>
+                                <div class="history-title-row">
+                                    <span class="history-type">${title}</span>
+                                    <span class="history-tag ${bgClass}">${rec.detail}</span>
+                                    ${durBadge}
+                                </div>
+                                <div class="history-meta">
+                                    🕒 ${timeStr} ${rec.note ? '• ' + rec.note : ''}
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" class="del-btn" onclick="deleteRecord('${rec.id}')">حذف</button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // النوافذ المنبثقة (وقت سابق + إعدادات)
+        function openCustomTimeModal(type) {
+            document.getElementById('modalRecordType').value = type;
+            document.getElementById('modalTitle').textContent = type === 'feed' ? 'إضافة رضعة سابقة' : 'إضافة تغيير بامبرز سابق';
+
+            const durGroup = document.getElementById('customDurationGroup');
+            const selectEl = document.getElementById('customDetailSelect');
+            if (type === 'feed') {
+                durGroup.classList.remove('hidden');
+                selectEl.innerHTML = `
+                    <option value="طبيعية - يمين">طبيعية - يمين</option>
+                    <option value="طبيعية - يسار">طبيعية - يسار</option>
+                    <option value="طبيعية (يمين ويسار)">طبيعية (يمين ويسار)</option>
+                    <option value="رضاعة صناعية">رضاعة صناعية</option>
+                `;
+            } else {
+                durGroup.classList.add('hidden');
+                selectEl.innerHTML = `
+                    <option value="بلل فقط 💧">بلل فقط 💧</option>
+                    <option value="براز 💩">براز 💩</option>
+                    <option value="كلاهما 💧💩">كلاهما 💧💩</option>
+                `;
+            }
+
+            const now = new Date();
+            now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+            document.getElementById('customDateTimeInput').value = now.toISOString().slice(0, 16);
+            document.getElementById('customDurationInput').value = '';
+            document.getElementById('customNoteInput').value = '';
+            document.getElementById('customTimeModal').classList.remove('hidden');
+        }
+
+        function closeCustomTimeModal() {
+            document.getElementById('customTimeModal').classList.add('hidden');
+        }
+
+        function saveCustomRecord(e) {
+            e.preventDefault();
+            const type = document.getElementById('modalRecordType').value;
+            const dtVal = document.getElementById('customDateTimeInput').value;
+            const detail = document.getElementById('customDetailSelect').value;
+            const note = document.getElementById('customNoteInput').value.trim();
+            const durMins = parseInt(document.getElementById('customDurationInput').value) || 0;
+            const durSecs = Math.max(0, durMins * 60);
+
+            const ts = new Date(dtVal).getTime();
+            if (isNaN(ts)) return;
+
+            let extra = {};
+            if (type === 'feed') {
+                extra = {
+                    durationSeconds: durSecs,
+                    rightSeconds: (detail.includes('يمين') && !detail.includes('يسار')) ? durSecs : (detail.includes('يمين') ? Math.floor(durSecs / 2) : 0),
+                    leftSeconds: (detail.includes('يسار') && !detail.includes('يمين')) ? durSecs : (detail.includes('يسار') ? Math.ceil(durSecs / 2) : 0),
+                    bottleSeconds: detail.includes('صناعية') ? durSecs : 0
+                };
+            }
+
+            addRecord(type, ts, detail, note, extra);
+            appState.alarmsTriggered[type] = false;
+            stopAlarmSound();
+            saveState();
+            renderHistory();
+            renderBreastStats();
+            updateAllTimers();
+            closeCustomTimeModal();
+            showToast('تم حفظ السجل بنجاح');
+        }
+
+        function openSettingsModal() {
+            document.getElementById('settingFeedHours').value = (appState.settings.feedIntervalMinutes / 60);
+            document.getElementById('settingDiaperHours').value = (appState.settings.diaperIntervalMinutes / 60);
+            document.getElementById('settingsModal').classList.remove('hidden');
+        }
+
+        function closeSettingsModal() {
+            document.getElementById('settingsModal').classList.add('hidden');
+        }
+
+        function saveSettings(e) {
+            e.preventDefault();
+            const fHours = parseFloat(document.getElementById('settingFeedHours').value) || 2;
+            const dHours = parseFloat(document.getElementById('settingDiaperHours').value) || 5;
+            appState.settings.feedIntervalMinutes = Math.round(fHours * 60);
+            appState.settings.diaperIntervalMinutes = Math.round(dHours * 60);
+            saveState();
+            updateIntervalLabels();
+            updateAllTimers();
+            closeSettingsModal();
+            showToast('تم تحديث الإعدادات');
+        }
+
+        function updateIntervalLabels() {
+            const fH = appState.settings.feedIntervalMinutes / 60;
+            const dH = appState.settings.diaperIntervalMinutes / 60;
+            document.getElementById('feedIntervalLabel').textContent = fH === 2 ? 'تنبيه كل ساعتين' : `تنبيه كل ${fH} ساعة`;
+            document.getElementById('diaperIntervalLabel').textContent = `تنبيه كل ${dH} ساعات`;
+        }
+
+        // الصوت والتنبيهات
+        function unlockAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) audioCtx = new AudioContext();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playGentleChime() {
+            unlockAudio();
+            if (!audioCtx) return;
+            const notes = [523.25, 659.25, 783.99, 1046.50]; // نغمة هادئة
+            notes.forEach((freq, idx) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.value = freq;
+                const start = audioCtx.currentTime + idx * 0.25;
+                gain.gain.setValueAtTime(0.001, start);
+                gain.gain.exponentialRampToValueAtTime(0.15, start + 0.05);
+                gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.8);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(start);
+                osc.stop(start + 0.85);
+            });
+            showToast('🔔 نغمة التنبيه الهادئة');
+        }
+
+        function triggerAlarm(msg) {
+            document.getElementById('alarmBannerText').textContent = msg;
+            document.getElementById('alarmBanner').classList.remove('hidden');
+            playGentleChime();
+            if (!alarmTimerId) {
+                alarmTimerId = setInterval(playGentleChime, 6000);
+            }
+        }
+
+        function stopAlarmSound() {
+            document.getElementById('alarmBanner').classList.add('hidden');
+            if (alarmTimerId) {
+                clearInterval(alarmTimerId);
+                alarmTimerId = null;
+            }
+        }
+
+        // أدوات تنسيق الوقت
+        function formatHHMMSS(ms) {
+            const total = Math.max(0, Math.floor(ms / 1000));
+            const h = Math.floor(total / 3600);
+            const m = Math.floor((total % 3600) / 60);
+            const s = total % 60;
+            return [h, m, s].map(n => String(n).padStart(2, '0')).join(':');
+        }
+
+        function formatMMSS(sec) {
+            const s = Math.max(0, Math.floor(sec));
+            const m = Math.floor(s / 60);
+            const rem = s % 60;
+            return `${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+        }
+
+        function formatDurationShort(sec) {
+            const s = Math.max(0, Math.floor(sec));
+            if (s === 0) return '0 دقيقة';
+            if (s < 60) return `${s} ثانية`;
+            const h = Math.floor(s / 3600);
+            const m = Math.floor((s % 3600) / 60);
+            const rem = s % 60;
+            if (h > 0) return m > 0 ? `${h} س و ${m} د` : `${h} ساعة`;
+            return (rem > 0 && m < 5) ? `${m} د و ${rem} ث` : `${m} دقيقة`;
+        }
+
+        function formatTimeAr(ts) {
+            const d = new Date(ts);
+            return d.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function formatElapsedAr(ms) {
+            const mins = Math.floor(Math.max(0, ms) / 60000);
+            if (mins < 1) return 'الآن';
+            if (mins < 60) return `${mins} دقيقة`;
+            const h = Math.floor(mins / 60);
+            const m = mins % 60;
+            return m > 0 ? `${h} ساعة و ${m} دقيقة` : `${h} ساعة`;
+        }
+
+        let toastTimeout = null;
+        function showToast(text) {
+            const el = document.getElementById('toastBox');
+            el.textContent = text;
+            el.classList.remove('hidden');
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => el.classList.add('hidden'), 3000);
+        }
+    </script>
+</body>
+</html>
